@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dermie Skin Intelligence</title>
+    <meta name="description" content="A digital companion for dermatology and skin quality monitoring.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i> Dermie
+        </div>
+        <div class="lang-toggle" id="langToggle">EN</div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main" id="appMain">
+        
+        <!-- Onboarding / Home Tab -->
+        <section id="home" class="tab-content active">
+            <div class="hero-section">
+                <h1 id="t-welcome">Tu compañero de salud facial</h1>
+                <p id="t-welcome-sub">Monitorea la calidad de tu piel y entiende tus cambios a lo largo del tiempo.</p>
+                <button class="btn-primary" onclick="switchTab('scan')" id="t-btn-start">Comenzar Análisis</button>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <i class="fa-solid fa-droplet"></i>
+                    <h3 id="t-skin-type">Tipo de Piel</h3>
+                    <p id="t-skin-type-val">Mixta</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h3 id="t-concern">Preocupación</h3>
+                    <p id="t-concern-val">Textura / Poros</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scan Tab -->
+        <section id="scan" class="tab-content">
+            <h2 id="t-scan-title">Análisis de Calidad</h2>
+            <p class="subtitle" id="t-scan-sub">Sube o toma una foto frontal con buena iluminación.</p>
+            
+            <div class="scanner-container">
+                <div class="scanner-frame" id="scannerFrame">
+                    <div class="scanner-placeholder">
+                        <i class="fa-solid fa-camera"></i>
+                        <span id="t-tap-scan">Toca para abrir cámara</span>
+                    </div>
+                    <img id="scannedImage" src="" alt="Face Scan" style="display: none;">
+                    <div class="scan-line" id="scanLine" style="display: none;"></div>
+                </div>
+                <input type="file" id="cameraInput" accept="image/*" capture="user" style="display: none;">
+            </div>
+
+            <div class="disclaimer">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="t-disclaimer">Este análisis es solo informativo y no reemplaza un diagnóstico médico.</span>
+            </div>
+
+            <div id="scanResults" class="scan-results" style="display: none;">
+                <h3 id="t-results">Resultados del Análisis</h3>
+                <div class="score-circle">
+                    <span class="score-value">78</span>
+                    <span class="score-label" id="t-score-label">/100</span>
+                </div>
+                <ul class="findings-list">
+                    <li><i class="fa-solid fa-circle-check text-green"></i> <span id="t-f1">Textura: Levemente irregular</span></li>
+                    <li><i class="fa-solid fa-circle-exclamation text-yellow"></i> <span id="t-f2">Visibilidad de poros: Alta en zona T</span></li>
+                    <li><i class="fa-solid fa-circle-check text-green"></i> <span id="t-f3">Eritema (Rojeces): Bajo</span></li>
+                    <li><i class="fa-solid fa-circle-check text-green"></i> <span id="t-f4">Pigmentación: Uniforme</span></li>
+                </ul>
+                <button class="btn-primary mt-3" onclick="switchTab('track')" id="t-btn-track">Guardar en mi Historial</button>
+            </div>
+        </section>
+
+        <!-- Tracking / Progress Tab -->
+        <section id="track" class="tab-content">
+            <div class="tracking-header">
+                <h2 id="t-prog-title">Monitoreo Clínico</h2>
+                <button class="upload-btn" onclick="document.getElementById('cameraInput').click()"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            
+            <div class="timeline-card">
+                <h3 id="t-prog-score">Evolución de Calidad de Piel</h3>
+                <div class="mock-graph">
+                    <div class="bar-container"><div class="bar" style="height: 60%;"></div><span class="bar-label">S1</span></div>
+                    <div class="bar-container"><div class="bar" style="height: 65%;"></div><span class="bar-label">S2</span></div>
+                    <div class="bar-container"><div class="bar" style="height: 62%;"></div><span class="bar-label">S3</span></div>
+                    <div class="bar-container"><div class="bar" style="height: 70%;"></div><span class="bar-label">S4</span></div>
+                    <div class="bar-container"><div class="bar active" style="height: 78%;"></div><span class="bar-label">Hoy</span></div>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <i class="fa-solid fa-arrow-trend-up fa-lg"></i>
+                <div>
+                    <strong id="t-alert-title">¡Tendencia Positiva!</strong><br>
+                    <span id="t-alert-desc" style="font-size: 0.85rem;">Tu textura de piel ha mejorado un 15% en las últimas 4 semanas.</span>
+                </div>
+            </div>
+
+            <div class="compare-card mt-4">
+                <h3 id="t-prog-compare">Comparativa (Antes vs Después)</h3>
+                <div class="compare-grid">
+                    <div class="compare-item">
+                        <img src="../../.gemini/antigravity/brain/ed6792d3-ca1e-4b5b-9a55-a6c0bf63ee58/mock_skin_week1_1776520743284.png" alt="Week 1" class="compare-img">
+                        <span id="t-comp-before" class="text-muted" style="font-size: 0.85rem;">Semana 1</span>
+                    </div>
+                    <div class="compare-item">
+                        <img src="../../.gemini/antigravity/brain/ed6792d3-ca1e-4b5b-9a55-a6c0bf63ee58/mock_skin_week4_1776520799815.png" alt="Week 4" class="compare-img">
+                        <span id="t-comp-after" class="text-muted" style="font-size: 0.85rem;">Hoy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Tab -->
+        <section id="chat" class="tab-content">
+            <h2 id="t-chat-title">Dermie Assistant</h2>
+            <div class="disclaimer mb-3">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span id="t-chat-disc">Recuerda: Consulta a un dermatólogo para un diagnóstico médico formal.</span>
+            </div>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-bubble bot">
+                    ¡Hola! Soy tu asistente virtual Dermie. Estoy aquí para educarte sobre acné, rosácea, piel sensible y envejecimiento. ¿En qué te puedo ayudar hoy?
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Escribe tu duda aquí...">
+                <button id="sendChatBtn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home')" data-target="home">
+            <i class="fa-solid fa-house"></i>
+            <span id="t-nav-home">Inicio</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('scan')" data-target="scan">
+            <i class="fa-solid fa-expand"></i>
+            <span id="t-nav-scan">Scan</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('track')" data-target="track">
+            <i class="fa-solid fa-chart-line"></i>
+            <span id="t-nav-track">Historial</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('chat')" data-target="chat">
+            <i class="fa-solid fa-message"></i>
+            <span id="t-nav-chat">Assistant</span>
+        </div>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
